@@ -8,7 +8,9 @@ import java.util.stream.Collectors;
 
 public class PosMachine {
     public String printReceipt(List<String> barcodes) {
-        return null;
+        List<ReceiptItem> receiptItems = decodeToItems(barcodes);
+        Receipt receipt = calculateCost(receiptItems);
+        return renderReceipt(receipt);
     }
 
     public List<ReceiptItem> decodeToItems(List<String> barcodes) {
