@@ -61,4 +61,33 @@ public class PosMachine {
         return  totalCost;
     }
 
+    public String renderReceipt(Receipt receipt) {
+        return generateReceipt(generateItemsReceipt(receipt), receipt.getTotalPrice());
+    }
+
+    public String generateItemsReceipt(Receipt receipt) {
+        StringBuilder itemsReceipt = new StringBuilder();
+
+        receipt.getReceiptItems().forEach(receiptItem ->
+                itemsReceipt.append("Name: " + receiptItem.getName() + ", Quantity: " + receiptItem.getQuantity()  +
+                        ", Unit price: " + receiptItem.getUnitPrice() + " (yuan), Subtotal: " + receiptItem.getSubTotal() + " (yuan)\n")
+        );
+
+        return itemsReceipt.toString();
+    }
+
+    public String generateReceipt(String itemsReceipt, int totalPrice) {
+        StringBuilder receipt = new StringBuilder();
+
+        receipt.append("***<store earning no money>Receipt***");
+        receipt.append(itemsReceipt);
+
+        receipt.append("----------------------");
+        receipt.append("Total: " + totalPrice + " (yuan)");
+        receipt.append("**********************");
+
+        return receipt.toString();
+    }
+
+
 }
