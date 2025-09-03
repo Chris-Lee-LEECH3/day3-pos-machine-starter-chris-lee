@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class PosMachine {
     public String printReceipt(List<String> barcodes) {
@@ -37,5 +38,27 @@ public class PosMachine {
         return result;
     }
 
+    public Receipt calculateCost(List<ReceiptItem> receiptItems) {
+        return new Receipt(calculateItemsCost(receiptItems), calculateTotalCost(receiptItems));
+    }
+
+    public List<ReceiptItem> calculateItemsCost(List<ReceiptItem> receiptItems) {
+        return receiptItems.stream()
+                .map(receiptItem -> {
+                    receiptItem.setSubTotal(receiptItem.getQuantity() * receiptItem.getUnitPrice());
+                    return receiptItem;
+                })
+                .collect(Collectors.toList());
+    }
+
+    public int calculateTotalCost(List<ReceiptItem> receiptItems) {
+        int totalCost = 0;
+
+        for (ReceiptItem receiptItem : receiptItems) {
+            totalCost += receiptItem.getSubTotal();
+        }
+
+        return  totalCost;
+    }
 
 }
